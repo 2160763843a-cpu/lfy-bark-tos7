@@ -1,0 +1,181 @@
+[zh-cn]
+name = "Bark（社区打包版）"
+auth = "LFY"
+descript = "轻量级自托管 Bark iOS 推送通知服务端，提供简洁 HTTP API 与内置 BoltDB 存储，支持通过 Apple APNs 向您的 Bark iOS 客户端发送自定义实时通知，设备密钥映射均保存在本地 NAS 中。本应用由第三方开发者基于开源项目 Bark（MIT）打包，非官方出品。上游项目：https://github.com/Finb/Bark"
+release_note = "1. 首次发布 2.4.1，原样引用官方 Docker Hub 多架构镜像 finab/bark-server:v2.4.1（支持 x86_64 / aarch64）。</br>2. 默认以非 root 用户（UID/GID 1000:1000）直接运行 bark-server 入口（绕过 root 写入 /etc/localtime），支持完全离线启动，持久化挂载 ./data:/data，内置 /healthz 健康检查。"
+important = "需先在 TOS 应用中心安装并启用 DockerEngine，默认映射端口 18088（API 服务端，根路径 / 与 /healthz 返回 ok，/ping 与 /info 返回 JSON 状态）。请在 Bark iOS 应用中添加该服务器地址以注册设备密钥；公网暴露建议配置 HTTPS 反向代理并按需通过 BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD 启用基础认证；实际向 iOS 投递推送时需具备访问 Apple APNs（api.push.apple.com）的公网出站能力。"
+
+[zh-hk]
+name = "Bark（社群打包版）"
+auth = "LFY"
+descript = "輕量級自託管 Bark iOS 推播通知伺服器，提供簡潔 HTTP API 與內建 BoltDB 儲存，支援透過 Apple APNs 向您的 Bark iOS 用戶端發送自訂即時通知，裝置金鑰對應均儲存在本地 NAS 中。本應用由第三方開發者基於開源專案 Bark（MIT）打包，非官方出品。上游專案：https://github.com/Finb/Bark"
+release_note = "1. 首次發佈 2.4.1，原樣引用官方 Docker Hub 多架構映像 finab/bark-server:v2.4.1（支援 x86_64 / aarch64）。</br>2. 預設以非 root 使用者（UID/GID 1000:1000）直接執行 bark-server 入口（略過 root 寫入 /etc/localtime），支援完全離線啟動，持久化掛載 ./data:/data，內建 /healthz 健康檢查。"
+important = "需先在 TOS 應用中心安裝並啟用 DockerEngine，預設對應連接埠 18088（API 伺服器，根路徑 / 與 /healthz 回傳 ok，/ping 與 /info 回傳 JSON 狀態）。請在 Bark iOS 應用中新增該伺服器位址以註冊裝置金鑰；公網暴露建議設定 HTTPS 反向代理並按需透過 BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD 啟用基礎驗證；實際向 iOS 投遞推播時需具備存取 Apple APNs（api.push.apple.com）的公網出站能力。"
+
+[en-us]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[ko-kr]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[ja-jp]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[de-de]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[fr-fr]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[it-it]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[es-es]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[hu-hu]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[pl-pl]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[tr-tr]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[ru-ru]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[pt-pt]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[cs-cz]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[da-dk]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[nl-nl]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[nb-no]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[sv-se]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[el-gr]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[ro-ro]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[th-th]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[vi-vn]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[id-id]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[ar-sa]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."
+
+[he-il]
+name = "Bark (Community)"
+auth = "LFY"
+descript = "A lightweight, self-hosted Bark iOS push notification server providing a simple HTTP API backed by embedded BoltDB to send custom notifications to the Bark iOS app via Apple APNs, keeping device key mappings on your local NAS. Unofficial third-party package based on the open-source Bark project (MIT License). Upstream: https://github.com/Finb/Bark"
+release_note = "1. Initial release 2.4.1, unmodified packaging of the official Docker Hub multi-arch image finab/bark-server:v2.4.1 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) via direct bark-server entrypoint (bypassing root /etc/localtime writes), with persistent ./data:/data storage and /healthz healthcheck."
+important = "Requires DockerEngine to be installed and enabled from the TOS App Center (port 18088; API server returning ok at / and /healthz, JSON status at /ping and /info). Add this server URL in the Bark iOS app to register your device key. Configure an HTTPS reverse proxy (and optional Basic Auth via BARK_SERVER_BASIC_AUTH_USER/BARK_SERVER_BASIC_AUTH_PASSWORD) for public access; delivering pushes to iOS requires outbound internet access to Apple APNs (api.push.apple.com)."

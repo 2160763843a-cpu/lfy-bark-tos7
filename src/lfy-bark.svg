@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Original community package icon for lfy-bark (TerraMaster TOS 7).
+  Geometric push-notification bell with signal arcs and community container badge.
+  Independent original artwork; not affiliated with the Bark project.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Bark Community Package">
+  <circle cx="240" cy="240" r="186" fill="#4C0519" stroke="#F43F5E" stroke-width="20"/>
+  <path d="M128 188 A124 124 0 0 1 168 134" fill="none" stroke="#FB7185" stroke-width="12" stroke-linecap="round"/>
+  <path d="M102 178 A150 150 0 0 1 154 112" fill="none" stroke="#FDA4AF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M352 188 A124 124 0 0 0 312 134" fill="none" stroke="#FB7185" stroke-width="12" stroke-linecap="round"/>
+  <path d="M378 178 A150 150 0 0 0 326 112" fill="none" stroke="#FDA4AF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="240" cy="134" r="14" fill="#FDA4AF"/>
+  <path d="M240 148 C196 148 168 182 168 228 V276 L146 306 H334 L312 276 V228 C312 182 284 148 240 148 Z" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M214 316 A26 26 0 0 0 266 316 Z" fill="#FB7185"/>
+  <g transform="translate(392 392)">
+    <circle cx="0" cy="0" r="68" fill="#BE123C" stroke="#FFF1F2" stroke-width="10"/>
+    <path d="M0 -34 L30 -17 L0 0 L-30 -17 Z" fill="#FFE4E6"/>
+    <path d="M-30 -17 L0 0 L0 34 L-30 17 Z" fill="#FDA4AF"/>
+    <path d="M30 -17 L0 0 L0 34 L30 17 Z" fill="#FB7185"/>
+  </g>
+</svg>

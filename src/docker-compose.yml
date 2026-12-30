@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  lfy-bark:
+    image: finab/bark-server:v2.4.1
+    container_name: lfy-bark
+    restart: unless-stopped
+    user: "1000:1000"
+    entrypoint: ["/usr/local/bin/bark-server"]
+    ports:
+      - "18088:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - BARK_SERVER_ADDRESS=0.0.0.0:8080
+      - BARK_SERVER_DATA_DIR=/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+x-app-meta:
+  web:
+    port: 18088
+    protocol: http
