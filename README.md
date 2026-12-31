@@ -151,9 +151,11 @@ measures, third-party sharing, deletion channel):
 https://github.com/2160763843a-cpu/lfy-bark-tos7/blob/main/PRIVACY.md
 
 Third-party API disclosure: to deliver pushes, the server calls Apple Push
-Notification service (`api.push.apple.com`, HTTPS/443), sending the iOS
-device token and the notification payload you submitted. No other
-third-party APIs, analytics, or telemetry are used.
+Notification service (`api.push.apple.com`, HTTPS/443), sending the
+iOS/watchOS device token and the notification payload you submitted
+(or end-to-end-encrypted ciphertext) to Apple Inc.'s global
+infrastructure. No other third-party APIs, analytics, or telemetry are
+used.
 
 ## Remediation notes (review checklist TOS-APP-CL-20261231-01)
 
@@ -162,19 +164,30 @@ third-party APIs, analytics, or telemetry are used.
   measures, third-party sharing, and the deletion channel
   (delete `DockerAppData/lfy-bark/data`; contact 2160763843a@gmail.com).
 - C8: APNs third-party API usage disclosed above and in PRIVACY.md.
-- F10: upstream server logs may contain request paths including device
-  keys; logs remain inside the container on the user's NAS and are not
-  transmitted anywhere. Users are advised in PRIVACY.md not to share raw
-  logs and to reset keys if exposed. The packaging adds no logging of
-  secrets of its own.
-- S10/T1 (CVE): the package distributes the official upstream image
-  `finab/bark-server:v2.4.1` unmodified (latest upstream release). Any
-  scanner findings are in base-image/OS packages of that official image;
-  the app exposes only its HTTP API on the LAN, runs non-root without
-  privileged mode or host networking, and holds no credentials beyond
-  device keys, so the reported CVEs are not exploitable through this app's
-  use case. We will move to the next upstream release as soon as one is
-  published and note the change in the submission.
+- F10: the upstream server hardcodes an access log containing request
+  URLs and bodies (device keys, device tokens, notification text) with no
+  off switch. This package sets the container log driver to `none` in
+  docker-compose.yml, so no request logs are written to disk.
+- S10/T1 (CVE): scanned 2026-12-31 with Trivy 0.69.3 against the
+  official image `finab/bark-server:v2.4.1` (latest upstream release,
+  2026-12-17; no patched upstream release exists yet). HIGH findings and
+  reachability in this package's configuration:
+  - CVE-2026-124747 (busybox wget FTP resume heap overflow): the only
+    busybox applet invoked is the healthcheck `wget` over HTTP to
+    127.0.0.1, with no FTP and no resume; not reachable.
+  - CVE-2026-116591 (klauspost/compress zstd DoS via crafted input): the
+    API accepts JSON/form requests and never decompresses zstd input;
+    not reachable.
+  - CVE-2026-78661 (golang.org/x/net/html DoS via crafted HTML): the
+    server does not parse untrusted HTML; not reachable.
+  - CVE-2026-78669 (x/net/http2 DoS via excessive SETTINGS frames): the
+    server speaks HTTP/1.1 (Fiber/fasthttp); HTTP/2 is used only as a
+    client to Apple's APNs, so no attacker can send it SETTINGS frames.
+  - CVE-2026-97044 (x/net DNS label length DoS): triggered via crafted
+    Unicode hostnames; this package only resolves the fixed APNs host.
+  Mitigations in place: non-root user, no privileged mode, no host
+  networking, LAN-only listening port. We will upgrade to the next
+  upstream release as soon as one is published.
 - D16: `./data:/data` relative mount; TOS 7 chowns the data directory to
   the container user (1000:1000) on install, and the server writes only
   inside `/data`.

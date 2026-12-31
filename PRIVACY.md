@@ -16,9 +16,11 @@ have access to any of your data.
   your iOS device token) are stored in an embedded BoltDB database in the
   app's data directory on your NAS:
   `DockerAppData/lfy-bark/data`.
-- No other personal data is stored by the app. Notification content is
-  processed in memory to forward the push and is not persisted by the
-  server.
+- Notification content is processed to forward the push. Note: the
+  upstream server writes an access log line for each request containing the
+  request URL and body (which can include device keys, device tokens, and
+  notification text). In this package the container log driver is set to
+  `none`, so those log lines are discarded and never written to disk.
 
 ## Retention period
 
@@ -32,9 +34,11 @@ To deliver push notifications to the Bark iOS app, the server calls Apple
 Push Notification service (APNs):
 
 - Endpoints: `api.push.apple.com` (production) over HTTPS (HTTP/2, port 443).
-- Data sent: the iOS device token and the notification payload you
-  submitted (title, body, and optional parameters such as URL, group, and
-  sound name).
+- Data sent: the iOS/watchOS device token and the notification payload
+  you submitted (title, subtitle, body, and optional parameters such as
+  URL, group, badge, icon/image URL, copy text, and custom parameters).
+  If you use Bark's end-to-end encryption, only the ciphertext is sent and
+  Apple cannot decrypt the notification content.
 - Destination/region: Apple Inc. servers (global infrastructure; Apple
   determines the region). Apple's privacy policy applies to that transfer:
   https://www.apple.com/legal/privacy/
@@ -52,8 +56,10 @@ Because all data lives on your own NAS under your control:
 - Correction: re-registering a device in the Bark iOS app updates its key
   mapping; there is no separate profile to correct.
 - Deletion: delete the app and its data directory
-  (`DockerAppData/lfy-bark/data`) to erase all stored device keys. You can
-  also reset a device key in the Bark iOS app at any time.
+  (`DockerAppData/lfy-bark/data`) to erase all stored device keys. Note
+  that resetting a device key in the Bark iOS app creates a new key but
+  does not remove the old key mapping on the server; deleting the data
+  directory is the complete deletion channel.
 - Questions or requests: 2160763843a@gmail.com. Since the publisher holds
   no copy of your data, deletion on your NAS is complete and immediate.
 
@@ -67,9 +73,10 @@ Because all data lives on your own NAS under your control:
 - Device keys act as bearer credentials: anyone who knows a device key can
   send notifications to that device. Treat keys like passwords, and reset a
   key in the iOS app if it may have leaked.
-- Logs: the upstream server may log request paths, which can include device
-  keys. Logs stay inside the container on your NAS; avoid sharing raw logs
-  publicly, and rotate/reset keys if logs were exposed.
+- Logs: the upstream server's access log includes request URLs and bodies
+  (device keys, device tokens, notification text) and has no off switch.
+  This package therefore sets the container log driver to `none`, so no
+  request logs are written to disk at all.
 
 ## Changes
 
