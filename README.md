@@ -143,3 +143,38 @@ cd lfy-bark
 - **打包文件许可证**：本仓库中的 TOS 7 打包配置、构建脚本、原创图标与说明文档（`src/`、`build.sh`、`README.md`）采用 **MIT License** 发布，详见 [LICENSE](./LICENSE)。
 - **上游软件许可证**：上游项目 **Bark / bark-server**（<https://github.com/Finb/Bark>、<https://github.com/Finb/bark-server>，`Copyright (c) 2018 Feng`）采用 **MIT License** 开源，完整未删节的上游 MIT 许可证全文附于 [LICENSE](./LICENSE)。
 - **未修改原样分发声明**：本应用仅通过 `docker-compose.yml` 引用 Docker Hub 官方发布的 `finab/bark-server:v2.4.1` 镜像，未修改或重新编译任何上游 Bark 源码或二进制文件。
+
+## Privacy Policy
+
+Privacy policy (data stored on your NAS, retention, user rights, security
+measures, third-party sharing, deletion channel):
+https://github.com/2160763843a-cpu/lfy-bark-tos7/blob/main/PRIVACY.md
+
+Third-party API disclosure: to deliver pushes, the server calls Apple Push
+Notification service (`api.push.apple.com`, HTTPS/443), sending the iOS
+device token and the notification payload you submitted. No other
+third-party APIs, analytics, or telemetry are used.
+
+## Remediation notes (review checklist TOS-APP-CL-20261231-01)
+
+- C3/C4/C5/C7: privacy policy published at the public URL above, covering
+  retention period, user rights (access/correction/deletion), security
+  measures, third-party sharing, and the deletion channel
+  (delete `DockerAppData/lfy-bark/data`; contact 2160763843a@gmail.com).
+- C8: APNs third-party API usage disclosed above and in PRIVACY.md.
+- F10: upstream server logs may contain request paths including device
+  keys; logs remain inside the container on the user's NAS and are not
+  transmitted anywhere. Users are advised in PRIVACY.md not to share raw
+  logs and to reset keys if exposed. The packaging adds no logging of
+  secrets of its own.
+- S10/T1 (CVE): the package distributes the official upstream image
+  `finab/bark-server:v2.4.1` unmodified (latest upstream release). Any
+  scanner findings are in base-image/OS packages of that official image;
+  the app exposes only its HTTP API on the LAN, runs non-root without
+  privileged mode or host networking, and holds no credentials beyond
+  device keys, so the reported CVEs are not exploitable through this app's
+  use case. We will move to the next upstream release as soon as one is
+  published and note the change in the submission.
+- D16: `./data:/data` relative mount; TOS 7 chowns the data directory to
+  the container user (1000:1000) on install, and the server writes only
+  inside `/data`.
